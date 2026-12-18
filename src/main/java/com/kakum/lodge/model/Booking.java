@@ -1,32 +1,45 @@
 package com.kakum.lodge.model;
 
+import jakarta.persistence.*;
+import lombok.AccessLevel;
+import lombok.AllArgsConstructor;
+import lombok.Getter;
+import lombok.NoArgsConstructor;
+
+import java.math.BigDecimal;
 import java.time.LocalDate;
 
+@Entity
+@Table(name = "bookings")
+@Getter
+@NoArgsConstructor(access = AccessLevel.PROTECTED)
+@AllArgsConstructor
 public class Booking {
-    private final Long id;
-    private final Long cabinId;
-    private final LocalDate checkIn;
-    private final LocalDate checkOut;
-    private final int guests;
-    private final String guestName;
-    private final String phone;
 
-    public Booking(Long id, Long cabinId, LocalDate checkIn, LocalDate checkOut,
-                   int guests, String guestName, String phone) {
-        this.id = id;
-        this.cabinId = cabinId;
-        this.checkIn = checkIn;
-        this.checkOut = checkOut;
-        this.guests = guests;
-        this.guestName = guestName;
-        this.phone = phone;
-    }
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private Long id;
 
-    public Long getId() { return id; }
-    public Long getCabinId() { return cabinId; }
-    public LocalDate getCheckIn() { return checkIn; }
-    public LocalDate getCheckOut() { return checkOut; }
-    public int getGuests() { return guests; }
-    public String getGuestName() { return guestName; }
-    public String getPhone() { return phone; }
+    // A plain column, not a foreign key: v1 lets the front desk delete a cabin that has
+    // bookings, and a foreign key would turn that into an error.
+    @Column(nullable = false)
+    private Long cabinId;
+
+    @Column(nullable = false)
+    private LocalDate checkIn;
+
+    @Column(nullable = false)
+    private LocalDate checkOut;
+
+    private int guests;
+
+    @Column(nullable = false)
+    private String guestName;
+
+    @Column(nullable = false)
+    private String phone;
+
+    // Fixed when the booking is made, so a later rate change never alters an agreed stay.
+    @Column(nullable = false, precision = 12, scale = 2)
+    private BigDecimal totalPrice;
 }
