@@ -16,7 +16,9 @@ public class CabinService {
 
     public CabinService(CabinRepository cabins) { this.cabins = cabins; }
 
-    public List<CabinResponse> list() { return cabins.findAll().stream().map(CabinService::toResponse).toList(); }
+    public List<CabinResponse> list() {
+        return cabins.findAllByOrderByIdAsc().stream().map(CabinService::toResponse).toList();
+    }
 
     public CabinResponse get(Long id) { return toResponse(find(id)); }
 
