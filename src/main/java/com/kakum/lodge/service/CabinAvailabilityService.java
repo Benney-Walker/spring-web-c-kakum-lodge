@@ -22,9 +22,7 @@ import java.util.List;
 public class CabinAvailabilityService {
 
     private final CabinRepository cabins;
-
     private final BookingRepository bookings;
-
     private final StayPriceCalculator priceCalculator;
 
     @Transactional(readOnly = true)
