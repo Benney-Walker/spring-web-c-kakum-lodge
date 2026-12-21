@@ -6,6 +6,8 @@ import com.kakum.lodge.exception.BookingConflictException;
 import com.kakum.lodge.exception.IdempotencyKeyReuseException;
 import com.kakum.lodge.exception.InvalidFieldException;
 import com.kakum.lodge.exception.NotFoundException;
+import lombok.extern.slf4j.Slf4j;
+import org.springframework.dao.DataAccessException;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.MethodArgumentNotValidException;
@@ -15,11 +17,19 @@ import org.springframework.web.bind.annotation.RestControllerAdvice;
 import java.util.LinkedHashMap;
 import java.util.Map;
 
+@Slf4j
 @RestControllerAdvice
 public class GlobalExceptionHandler {
 
-    private static final int UNPROCESSABLE_CONTENT = 422;
     private static final String INVALID_REQUEST = "Invalid request";
+    private static final String INTERNAL_ERROR = "Something went wrong. Please try again later.";
+
+    // Internal failures: log the details for us, show the client nothing internal.
+    @ExceptionHandler({IllegalStateException.class, DataAccessException.class})
+    public ResponseEntity<ApiError> internalError(RuntimeException ex) {
+        log.error("Unexpected internal error", ex);
+        return ApiErrors.build(HttpStatus.INTERNAL_SERVER_ERROR, INTERNAL_ERROR, Map.of());
+    }
 
     @ExceptionHandler(NotFoundException.class)
     public ResponseEntity<ApiError> notFound(NotFoundException ex) {
