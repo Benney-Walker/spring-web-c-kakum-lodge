@@ -52,7 +52,7 @@ public class GlobalExceptionHandler {
 
     @ExceptionHandler(IdempotencyKeyReuseException.class)
     public ResponseEntity<ApiError> keyReused(IdempotencyKeyReuseException ex) {
-        return ApiErrors.build(HttpStatus.valueOf(UNPROCESSABLE_CONTENT), ex.getMessage(),
+        return ApiErrors.build(HttpStatus.UNPROCESSABLE_CONTENT, ex.getMessage(),
                 Map.of());
     }
 }
