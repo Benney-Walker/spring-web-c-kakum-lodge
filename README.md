@@ -43,3 +43,18 @@ behave today. Both must still hold when you are done.
 ## What to hand in
 
 See the lab brief. You will talk through your work in a live review.
+
+### Configuration
+
+The app needs these settings. Put them in a `.env` file in the project root
+(copy `.env.example`), or set them as real environment variables, which take priority.
+
+| Variable | Example | Purpose |
+| --- | --- | --- |
+| `DB_URL` | `jdbc:postgresql://localhost:5432/kakum_lodge` | PostgreSQL JDBC URL |
+| `DB_USERNAME` | `postgres` | Database user |
+| `DB_PASSWORD` | (your password) | Database password |
+
+If any of them is missing, the app stops at startup with
+`Could not resolve placeholder 'DB_URL'` (or the missing name).
+Tests need none of them: they use an in-memory H2 database.
