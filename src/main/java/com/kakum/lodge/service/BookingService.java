@@ -50,7 +50,7 @@ public class BookingService {
 
     @Transactional
     public BookingResponse update(Long id, BookingRequest r) {
-        find(id);
+        findLocked(id);
         checkRequest(r);
         Booking saved = bookings.save(toBooking(id, r));
         history.record(BookingAction.UPDATED, saved);
@@ -59,7 +59,7 @@ public class BookingService {
 
     @Transactional
     public void delete(Long id) {
-        Booking cancelled = find(id);
+        Booking cancelled = findLocked(id);
         bookings.deleteById(id);
         history.record(BookingAction.CANCELLED, cancelled);
     }
@@ -83,7 +83,13 @@ public class BookingService {
     }
 
     private Booking find(Long id) {
-        return bookings.findById(id).orElseThrow(() -> new NotFoundException("Booking " + id + " not found"));
+        return bookings.findById(id)
+                .orElseThrow(() -> new NotFoundException("Booking " + id + " not found"));
+    }
+
+    private Booking findLocked(Long id) {
+        return bookings.findLockedById(id)
+                .orElseThrow(() -> new NotFoundException("Booking " + id + " not found"));
     }
 
     static BookingResponse toResponse(Booking b) {
