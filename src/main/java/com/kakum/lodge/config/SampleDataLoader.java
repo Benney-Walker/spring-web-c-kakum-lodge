@@ -28,12 +28,27 @@ public class SampleDataLoader implements ApplicationRunner {
         if (cabins.count() > 0) {
             return;
         }
-        cabins.save(new Cabin(null, "Canopy", 2, new BigDecimal("650.00")));
-        cabins.save(new Cabin(null, "Riverside", 4, new BigDecimal("900.00")));
-        cabins.save(new Cabin(null, "Forest Family", 6, new BigDecimal("1200.00")));
-        bookingService.create(new BookingRequest(2L, LocalDate.of(2026, 12, 20),
-                LocalDate.of(2026, 12, 23), 3, "Efua Sarpong", "0246677889"));
-        bookingService.create(new BookingRequest(1L, LocalDate.of(2026, 12, 27),
-                LocalDate.of(2026, 12, 29), 2, "Kwame Owusu", "0201234567"));
+
+        Cabin canopy = cabins.save(
+                new Cabin(null, "Canopy", 2, new BigDecimal("650.00"))
+        );
+
+        Cabin riverside = cabins.save(
+                new Cabin(null, "Riverside", 4, new BigDecimal("900.00"))
+        );
+
+        cabins.save(
+                new Cabin(null, "Forest Family", 6, new BigDecimal("1200.00"))
+        );
+
+        bookingService.create(
+                new BookingRequest(riverside.getId(), LocalDate.of(2026, 12, 20),
+                LocalDate.of(2026, 12, 23), 3, "Efua Sarpong", "0246677889")
+        );
+
+        bookingService.create(
+                new BookingRequest(canopy.getId(), LocalDate.of(2026, 12, 27),
+                LocalDate.of(2026, 12, 29), 2, "Kwame Owusu", "0201234567")
+        );
     }
 }
