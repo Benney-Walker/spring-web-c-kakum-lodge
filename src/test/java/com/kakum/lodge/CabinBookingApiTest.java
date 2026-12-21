@@ -195,4 +195,12 @@ public class CabinBookingApiTest {
         return mockMvc.perform(post(V2_BOOKINGS).header(KEY_HEADER, key)
                 .contentType(MediaType.APPLICATION_JSON).content(body));
     }
+
+    @Test
+    void rejectsControlCharactersInTheGuestName() throws Exception {
+        book(KEY, BODY.replace("Nana Asante", "Nana\\nAsante"))
+                .andExpect(status().isBadRequest())
+                .andExpect(jsonPath("$.fields.guestName")
+                        .value("must not contain control characters"));
+    }
 }

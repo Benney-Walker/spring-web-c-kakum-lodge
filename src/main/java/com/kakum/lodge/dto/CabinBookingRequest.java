@@ -12,13 +12,30 @@ import java.time.LocalDate;
 
 @Schema(description = "A guest's request to book one cabin for a date range")
 public record CabinBookingRequest(
-        @NotNull @Schema(example = "3") Long cabinId,
-        @NotNull @Schema(example = "2027-01-08", description = "First night of the stay")
+        @NotNull
+        @Schema(example = "3")
+        Long cabinId,
+
+        @NotNull
+        @Schema(example = "2027-01-08", description = "First night of the stay")
         LocalDate checkIn,
-        @NotNull @Schema(example = "2027-01-11", description = "Departure day, not a night stayed")
+
+        @NotNull
+        @Schema(example = "2027-01-11", description = "Departure day, not a night stayed")
         LocalDate checkOut,
-        @Min(1) @Max(20) @Schema(example = "4") int guests,
-        @NotBlank @Size(max = 100) @Schema(example = "Nana Asante") String guestName,
-        @NotBlank @Pattern(regexp = "\\+?[0-9]{9,15}", message = "must be 9 to 15 digits")
-        @Schema(example = "0277001122") String phone) {
+
+        @Min(1)
+        @Max(20)
+        @Schema(example = "4")
+        int guests,
+
+        @NotBlank
+        @Size(max = 100)
+        @Pattern(regexp = "[^\\p{Cntrl}]+", message = "must not contain control characters")
+        @Schema(example = "Nana Asante") String guestName,
+
+        @NotBlank
+        @Pattern(regexp = "\\+?[0-9]{9,15}", message = "must be 9 to 15 digits")
+        @Schema(example = "0277001122")
+        String phone) {
 }
