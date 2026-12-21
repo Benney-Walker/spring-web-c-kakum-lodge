@@ -8,6 +8,7 @@ import com.kakum.lodge.model.BookingHistoryEntry;
 import com.kakum.lodge.repository.BookingHistoryRepository;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Propagation;
 import org.springframework.transaction.annotation.Transactional;
 
 import java.time.Instant;
@@ -21,6 +22,7 @@ public class BookingHistoryService {
 
     private final BookingHistoryRepository history;
 
+    @Transactional(propagation = Propagation.MANDATORY)
     public void record(BookingAction action, Booking booking) {
         int nextSequence = (int) history.countByBookingId(booking.getId()) + 1;
         history.save(new BookingHistoryEntry(booking, action, nextSequence, Instant.now()));
