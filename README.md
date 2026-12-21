@@ -54,6 +54,7 @@ The app needs these settings. Put them in a `.env` file in the project root
 | `DB_URL` | `jdbc:postgresql://localhost:5432/kakum_lodge` | PostgreSQL JDBC URL |
 | `DB_USERNAME` | `postgres` | Database user |
 | `DB_PASSWORD` | (your password) | Database password |
+| `DDL_AUTO` | `update` (default) | How Hibernate treats the schema. Use `validate` in production |
 
 If any of them is missing, the app stops at startup with
 `Could not resolve placeholder 'DB_URL'` (or the missing name).
