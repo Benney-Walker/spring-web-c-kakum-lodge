@@ -3,6 +3,7 @@ package com.kakum.lodge.controller;
 import com.kakum.lodge.dto.CabinRequest;
 import com.kakum.lodge.dto.CabinResponse;
 import com.kakum.lodge.service.CabinService;
+import com.kakum.lodge.web.ApiV2;
 import jakarta.validation.Valid;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.DeleteMapping;

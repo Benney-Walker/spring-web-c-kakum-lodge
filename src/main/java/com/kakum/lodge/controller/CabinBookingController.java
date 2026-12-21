@@ -8,6 +8,7 @@ import com.kakum.lodge.dto.CabinBookingRequest;
 import com.kakum.lodge.service.BookingHistoryService;
 import com.kakum.lodge.service.CabinBookingService;
 import com.kakum.lodge.service.IdempotencyService;
+import com.kakum.lodge.web.ApiV2;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.Parameter;
 import io.swagger.v3.oas.annotations.headers.Header;
@@ -32,6 +33,7 @@ import java.net.URI;
 import java.util.List;
 
 /** Thin by design: every booking rule lives in the service layer. */
+@ApiV2
 @RestController
 @RequestMapping(CabinBookingController.BASE_PATH)
 @Tag(name = "Bookings v2", description = "Retry-safe booking that refuses overlapping stays")

@@ -3,6 +3,7 @@ package com.kakum.lodge.controller;
 import com.kakum.lodge.dto.ApiError;
 import com.kakum.lodge.dto.AvailabilityResponse;
 import com.kakum.lodge.service.CabinAvailabilityService;
+import com.kakum.lodge.web.ApiV2;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.Parameter;
 import io.swagger.v3.oas.annotations.media.Content;
@@ -18,6 +19,7 @@ import org.springframework.web.bind.annotation.RestController;
 
 import java.time.LocalDate;
 
+@ApiV2
 @RestController
 @RequestMapping("/api/v2/cabins")
 @Tag(name = "Availability v2", description = "Check a stay before booking it")

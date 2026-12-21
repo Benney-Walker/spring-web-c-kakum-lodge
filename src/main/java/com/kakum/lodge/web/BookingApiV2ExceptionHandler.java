@@ -1,7 +1,5 @@
 package com.kakum.lodge.web;
 
-import com.kakum.lodge.controller.CabinAvailabilityController;
-import com.kakum.lodge.controller.CabinBookingController;
 import com.kakum.lodge.dto.ApiError;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -18,8 +16,7 @@ import java.util.Map;
  * Request-reading errors (missing header, bad JSON, wrong type) for the v2 endpoints only.
  * Scoped on purpose: v1 keeps Spring's default responses for these, exactly as before.
  */
-@RestControllerAdvice(assignableTypes = {
-        CabinBookingController.class, CabinAvailabilityController.class})
+@RestControllerAdvice(annotations = ApiV2.class)
 public class BookingApiV2ExceptionHandler {
 
     private static final String INVALID_REQUEST = "Invalid request";
