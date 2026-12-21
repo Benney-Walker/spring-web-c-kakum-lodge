@@ -27,15 +27,18 @@ public class CabinAvailabilityService {
 
     @Transactional(readOnly = true)
     public AvailabilityResponse check(Long cabinId, LocalDate checkIn, LocalDate checkOut) {
+        StayDateRules.requireCheckOutAfterCheckIn(checkIn, checkOut);
+
         Cabin cabin = cabins.findById(cabinId).orElseThrow(
                 () -> new NotFoundException("Cabin " + cabinId + " not found"));
-        StayDateRules.requireCheckOutAfterCheckIn(checkIn, checkOut);
+
         List<DateRangeResponse> booked = bookings
                 .findByCabinIdAndCheckInBeforeAndCheckOutAfterOrderByCheckInAsc(
                         cabinId, checkOut, checkIn)
                 .stream()
                 .map(clash -> new DateRangeResponse(clash.getCheckIn(), clash.getCheckOut()))
                 .toList();
+
         BigDecimal quote = priceCalculator.priceStay(cabin, checkIn, checkOut);
         long nights = ChronoUnit.DAYS.between(checkIn, checkOut);
         return new AvailabilityResponse(cabinId, checkIn, checkOut, booked.isEmpty(), nights,
