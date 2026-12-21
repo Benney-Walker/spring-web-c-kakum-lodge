@@ -9,8 +9,11 @@ import org.springframework.web.bind.MissingServletRequestParameterException;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
 import org.springframework.web.method.annotation.MethodArgumentTypeMismatchException;
+import tools.jackson.core.JacksonException;
 
 import java.util.Map;
+import java.util.Objects;
+import java.util.Optional;
 
 /**
  * Request-reading errors (missing header, bad JSON, wrong type) for the v2 endpoints only.
@@ -40,8 +43,21 @@ public class BookingApiV2ExceptionHandler {
 
     @ExceptionHandler(HttpMessageNotReadableException.class)
     public ResponseEntity<ApiError> unreadableBody(HttpMessageNotReadableException ex) {
-        return ApiErrors.build(HttpStatus.BAD_REQUEST,
-                "Request body is not valid JSON or has a value of the wrong type", Map.of());
+        return badFieldOf(ex)
+                .map(field -> fieldError(field, WRONG_FORMAT))
+                .orElseGet(() -> ApiErrors.build(HttpStatus.BAD_REQUEST,
+                        "Request body is not valid JSON", Map.of()));
+    }
+
+    /** The JSON field Jackson could not read, such as checkIn for "not-a-date". */
+    private static Optional<String> badFieldOf(HttpMessageNotReadableException ex) {
+        if (ex.getCause() instanceof JacksonException jacksonError) {
+            return jacksonError.getPath().stream()
+                    .map(JacksonException.Reference::getPropertyName)
+                    .filter(Objects::nonNull)
+                    .reduce((outer, inner) -> inner);
+        }
+        return Optional.empty();
     }
 
     private static ResponseEntity<ApiError> fieldError(String field, String message) {

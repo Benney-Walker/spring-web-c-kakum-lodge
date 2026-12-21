@@ -168,7 +168,7 @@ public class CabinBookingApiTest {
     void rejectsUnreadableJson() throws Exception {
         book(KEY, BODY.replace("2027-01-08", "not-a-date"))
                 .andExpect(status().isBadRequest())
-                .andExpect(jsonPath("$.status").value(400));
+                .andExpect(jsonPath("$.fields.checkIn").value("has the wrong format"));
     }
 
     @Test
