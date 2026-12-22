@@ -19,8 +19,7 @@ import java.time.LocalDate;
 
 /** One append-only snapshot of a booking, taken every time the booking is written. */
 @Entity
-@Table(name = "booking_history",
-        uniqueConstraints = @UniqueConstraint(columnNames = {"booking_id", "sequence_number"}))
+@Table(name = "booking_history")
 @Getter
 @NoArgsConstructor(access = AccessLevel.PROTECTED)
 public class BookingHistoryEntry {
@@ -31,9 +30,6 @@ public class BookingHistoryEntry {
 
     @Column(name = "booking_id", nullable = false, updatable = false)
     private Long bookingId;
-
-    @Column(name = "sequence_number", nullable = false, updatable = false)
-    private int sequenceNumber;
 
     @Enumerated(EnumType.STRING)
     @Column(nullable = false, updatable = false)
@@ -63,10 +59,9 @@ public class BookingHistoryEntry {
     @Column(nullable = false, updatable = false, precision = 12, scale = 2)
     private BigDecimal totalPrice;
 
-    public BookingHistoryEntry(Booking booking, BookingAction action, int sequenceNumber,
+    public BookingHistoryEntry(Booking booking, BookingAction action,
                                Instant recordedAt) {
         this.bookingId = booking.getId();
-        this.sequenceNumber = sequenceNumber;
         this.action = action;
         this.recordedAt = recordedAt;
         this.cabinId = booking.getCabinId();

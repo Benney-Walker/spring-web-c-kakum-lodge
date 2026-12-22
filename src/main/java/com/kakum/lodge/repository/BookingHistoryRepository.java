@@ -10,10 +10,9 @@ import java.util.Optional;
 @Repository
 public interface BookingHistoryRepository extends JpaRepository<BookingHistoryEntry, Long> {
 
-    List<BookingHistoryEntry> findByBookingIdOrderBySequenceNumberAsc(Long bookingId);
+    List<BookingHistoryEntry> findByBookingIdOrderByIdAsc(Long bookingId);
 
-    Optional<BookingHistoryEntry> findByBookingIdAndSequenceNumber(Long bookingId,
-                                                                   int sequenceNumber);
+    Optional<BookingHistoryEntry> findFirstByBookingIdOrderByIdAsc(Long bookingId);
 
     long countByBookingId(Long bookingId);
 }
