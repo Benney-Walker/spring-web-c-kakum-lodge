@@ -70,7 +70,7 @@ public class CabinBookingService {
     }
 
     private void requireNoOverlap(Long cabinId, CabinBookingRequest request) {
-        bookings.findByCabinIdAndCheckInBeforeAndCheckOutAfterOrderByCheckInAsc(
+        bookings.findOverlapping(
                         cabinId, request.checkOut(), request.checkIn())
                 .stream()
                 .findFirst()

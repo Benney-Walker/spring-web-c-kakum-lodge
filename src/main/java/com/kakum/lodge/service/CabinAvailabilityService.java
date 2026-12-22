@@ -33,7 +33,7 @@ public class CabinAvailabilityService {
                 () -> new NotFoundException("Cabin " + cabinId + " not found"));
 
         List<DateRangeResponse> booked = bookings
-                .findByCabinIdAndCheckInBeforeAndCheckOutAfterOrderByCheckInAsc(
+                .findOverlapping(
                         cabinId, checkOut, checkIn)
                 .stream()
                 .map(clash -> new DateRangeResponse(clash.getCheckIn(), clash.getCheckOut()))
