@@ -10,7 +10,10 @@ import static org.springframework.test.web.servlet.request.MockMvcRequestBuilder
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.jsonPath;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 
+// AFTER
 // The published spec must describe the real v2 behaviour, error responses included.
+// Read-only and independent of data: the spec is generated from the code, not from bookings,
+// so this class can safely share a Spring context with other tests.
 @SpringBootTest
 @AutoConfigureMockMvc
 public class OpenApiContractTest {

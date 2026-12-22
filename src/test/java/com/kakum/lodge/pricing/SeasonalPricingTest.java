@@ -18,7 +18,6 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
 @SpringBootTest
 @AutoConfigureMockMvc
 @Import(SeasonalPricingTestConfig.class)
-@DirtiesContext
 public class SeasonalPricingTest {
 
     // Nights of 30 and 31 December at 2 x 1200.00, then 1 January at 1200.00.

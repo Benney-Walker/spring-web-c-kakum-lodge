@@ -15,3 +15,16 @@ Each Spring test context gets its own fresh database.
 | `CabinAvailabilityApiTest` | Free and booked answers, no guest details leaked, nothing created, `404` and the `400` cases |
 | `OpenApiContractTest` | The published spec at `/v3/api-docs` lists every v2 status code, the required `Idempotency-Key` header, the `Location` header and the `ApiError` shape |
 | `StayPriceCalculatorTest`, `SeasonalPricingTest` | Flat pricing; a stay across two seasons; the whole app with a seasonal policy swapped in, with no other change |
+
+## Cost of the test setup
+
+Most API test classes reload the Spring context after each test
+(`@DirtiesContext(classMode = AFTER_EACH_TEST_METHOD)`). Each test then starts from the same
+sample data, so ids are predictable (for example, a new booking is always `/bookings/3`).
+
+- **Cost:** a context start per test, so the suite takes noticeably longer than a shared context.
+- **Why not roll back with `@Transactional` instead:** a rollback undoes rows, not the database
+  id counter, so the expected ids would drift between tests. The concurrency test also needs
+  real commits from several threads, which a rolled-back test transaction cannot give.
+- **Exceptions:** `OpenApiContractTest` reads only the generated spec and shares a context.
+  `SeasonalPricingTest` has its own context through `@Import`.
