@@ -34,7 +34,7 @@ public class CabinAvailabilityService {
 
         List<DateRangeResponse> booked = bookings
                 .findOverlapping(
-                        cabinId, checkOut, checkIn)
+                        cabinId, checkIn, checkOut)
                 .stream()
                 .map(clash -> new DateRangeResponse(clash.getCheckIn(), clash.getCheckOut()))
                 .toList();

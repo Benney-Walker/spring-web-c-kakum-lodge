@@ -71,7 +71,7 @@ public class CabinBookingService {
 
     private void requireNoOverlap(Long cabinId, CabinBookingRequest request) {
         bookings.findOverlapping(
-                        cabinId, request.checkOut(), request.checkIn())
+                        cabinId, request.checkIn(), request.checkOut())
                 .stream()
                 .findFirst()
                 .ifPresent(clash -> {

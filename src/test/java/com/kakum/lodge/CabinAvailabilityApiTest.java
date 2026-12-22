@@ -82,4 +82,11 @@ public class CabinAvailabilityApiTest {
                 .param("checkIn", checkIn)
                 .param("checkOut", checkOut);
     }
+
+    @Test
+    void aStayThatOverlapsOnlyTheEndOfABookingIsNotAvailable() throws Exception {
+        mockMvc.perform(availability("2", "2026-12-22", "2026-12-25"))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.available").value(false));
+    }
 }
